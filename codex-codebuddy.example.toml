@@ -11,7 +11,7 @@
 #   只需在「自定义模型 / OpenAI 兼容」里填：
 #     接口地址 base_url : http://127.0.0.1:8787/v1
 #     API Key          : 留空（除非转换器启动时用了 --api-key）
-#     模型名 model     : glm-5.2 （或 kimi-k2.7 / deepseek-v4-pro / auto）
+#     模型名 model     : deepseek-v4.1-flash （或 hy4-flash / glm-5.4 / kimi-k3 / auto）
 #
 # 前提：转换器已在本地运行（见 README.md）
 #   python3 converter.py --port 8787
@@ -24,11 +24,11 @@
 [model_providers.codebuddy]
 name = "CodeBuddy (via local converter)"
 base_url = "http://127.0.0.1:8787/v1"
-env_key = "CODEBUDDY2OPENAI_KEY"   # 转换器未启用 --api-key 时，可随便填一个环境变量名
+env_key = "WORKBUDDY2API_KEY"   # 转换器未启用 --api-key 时，可随便填一个环境变量名
 # 注意：本接口是 OpenAI chat 协议（/v1/chat/completions）。
 # 新版 Codex CLI 因不再支持该 wire_api 而无法使用，请用 ZCode / Cherry Studio 等 OpenAI 兼容客户端。
 
 # 2) 定义一个使用该提供商的 profile（仅支持该配置格式的客户端需要）
 [profiles.codebuddy]
-model = "glm-5.2"                  # 也可用 kimi-k2.7 / deepseek-v4-pro / auto 等
+model = "deepseek-v4.1-flash"      # 也可用 hy4-flash / glm-5.4 / kimi-k3 / auto 等
 model_provider = "codebuddy"

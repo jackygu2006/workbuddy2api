@@ -14,6 +14,10 @@ ENV/
 
 # 本地运行产物 / 日志
 *.log
+.kilo/
+.claude/
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 
@@ -21,3 +25,4 @@ Thumbs.db
 *.token
 *.key
 secrets.*
+atrest.key
